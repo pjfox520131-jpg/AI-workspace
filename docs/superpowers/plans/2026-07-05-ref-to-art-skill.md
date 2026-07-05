@@ -10,8 +10,8 @@
 
 ## Global Constraints
 
-- スキル配置場所: `D:\AI\workspace\.claude\skills\ref-to-art\`
-- 画像保存先ルート: `D:\AI\workspace\ref-images\<テーマ>\`（`raw/` `selected/` `output/` の3サブフォルダ）
+- スキル配置場所: `.claude\skills\ref-to-art\`
+- 画像保存先ルート: `ref-images\<テーマ>\`（`raw/` `selected/` `output/` の3サブフォルダ）
 - 収集画像は個人の参考資料限定。生成物の再配布・商用利用はスコープ外（SKILL.md冒頭に明記する）
 - 実行環境はWindows / PowerShellを前提とする（サムネイル生成は `System.Drawing` を使い、追加の外部依存パッケージを増やさない）
 - 目標収集枚数のデフォルトは10枚、候補検索は15〜20件、再検索リトライは最大3クエリまで
@@ -22,14 +22,14 @@
 ### Task 1: スキルの土台（ディレクトリとエントリポイントSKILL.md）を作成する
 
 **Files:**
-- Create: `D:\AI\workspace\.claude\skills\ref-to-art\SKILL.md`
+- Create: `.claude\skills\ref-to-art\SKILL.md`
 
 **Interfaces:**
 - Produces: このスキルの呼び出し規約（`references/phase1-collection.md`、`references/phase2-gallery.md`、`references/phase3-generation.md` へのポインタ）。後続タスクはこの3ファイルを実際に作成する。
 
 - [ ] **Step 1: ディレクトリを作成する**
 
-Run: `mkdir -p "D:/AI/workspace/.claude/skills/ref-to-art/references" "D:/AI/workspace/.claude/skills/ref-to-art/scripts"`
+Run: `mkdir -p ".claude/skills/ref-to-art/references" ".claude/skills/ref-to-art/scripts"`
 Expected: エラーなく終了する
 
 - [ ] **Step 2: SKILL.mdを作成する**
@@ -67,7 +67,7 @@ ref-images/<テーマ>/
 
 - [ ] **Step 3: ファイルが作成されたことを確認する**
 
-Run: `cat "D:/AI/workspace/.claude/skills/ref-to-art/SKILL.md" | head -5`
+Run: `cat ".claude/skills/ref-to-art/SKILL.md" | head -5`
 Expected: `---` と `name: ref-to-art` を含む出力が表示される
 
 - [ ] **Step 4: コミットする**
@@ -87,7 +87,7 @@ EOF
 ### Task 2: Phase 1（画像収集）の詳細手順を作成する
 
 **Files:**
-- Create: `D:\AI\workspace\.claude\skills\ref-to-art\references\phase1-collection.md`
+- Create: `.claude\skills\ref-to-art\references\phase1-collection.md`
 
 **Interfaces:**
 - Consumes: Task 1で定義したフォルダ構成（`ref-images/<テーマ>/raw/`）
@@ -121,7 +121,7 @@ EOF
 
 - [ ] **Step 2: ファイルが作成されたことを確認する**
 
-Run: `test -f "D:/AI/workspace/.claude/skills/ref-to-art/references/phase1-collection.md" && echo OK`
+Run: `test -f ".claude/skills/ref-to-art/references/phase1-collection.md" && echo OK`
 Expected: `OK` が出力される
 
 - [ ] **Step 3: コミットする**
@@ -141,8 +141,8 @@ EOF
 ### Task 3: ギャラリー生成PowerShellスクリプトをTDDで作成する
 
 **Files:**
-- Create: `D:\AI\workspace\.claude\skills\ref-to-art\scripts\make-gallery.ps1`
-- Test: `D:\AI\workspace\.claude\skills\ref-to-art\scripts\test-make-gallery.ps1`
+- Create: `.claude\skills\ref-to-art\scripts\make-gallery.ps1`
+- Test: `.claude\skills\ref-to-art\scripts\test-make-gallery.ps1`
 
 **Interfaces:**
 - Consumes: 画像が入ったディレクトリパス（`ref-images/<テーマ>/raw/`）
@@ -197,7 +197,7 @@ if ($failures.Count -gt 0) {
 
 - [ ] **Step 2: テストを実行して失敗を確認する**
 
-Run: `powershell -File "D:/AI/workspace/.claude/skills/ref-to-art/scripts/test-make-gallery.ps1"`
+Run: `powershell -File ".claude/skills/ref-to-art/scripts/test-make-gallery.ps1"`
 Expected: `make-gallery.ps1` が存在しないためエラーで終了する（例: `The term '...\make-gallery.ps1' is not recognized` 相当のエラー）
 
 - [ ] **Step 3: make-gallery.ps1 を実装する**
@@ -250,7 +250,7 @@ Write-Output "Generated gallery with $($files.Count) images: $OutFile"
 
 - [ ] **Step 4: テストを実行して成功を確認する**
 
-Run: `powershell -File "D:/AI/workspace/.claude/skills/ref-to-art/scripts/test-make-gallery.ps1"`
+Run: `powershell -File ".claude/skills/ref-to-art/scripts/test-make-gallery.ps1"`
 Expected: `PASSED` が出力される
 
 - [ ] **Step 5: コミットする**
@@ -270,8 +270,8 @@ EOF
 ### Task 4: Phase 2（ギャラリー確認）とPhase 3（ComfyUI生成）の詳細手順を作成する
 
 **Files:**
-- Create: `D:\AI\workspace\.claude\skills\ref-to-art\references\phase2-gallery.md`
-- Create: `D:\AI\workspace\.claude\skills\ref-to-art\references\phase3-generation.md`
+- Create: `.claude\skills\ref-to-art\references\phase2-gallery.md`
+- Create: `.claude\skills\ref-to-art\references\phase3-generation.md`
 
 **Interfaces:**
 - Consumes: Task 3で作成した `scripts/make-gallery.ps1`（`-ImageDir` / `-OutFile` / `-ThumbWidth` パラメータ）
@@ -326,7 +326,7 @@ EOF
 
 - [ ] **Step 3: ファイルが作成されたことを確認する**
 
-Run: `test -f "D:/AI/workspace/.claude/skills/ref-to-art/references/phase2-gallery.md" && test -f "D:/AI/workspace/.claude/skills/ref-to-art/references/phase3-generation.md" && echo OK`
+Run: `test -f ".claude/skills/ref-to-art/references/phase2-gallery.md" && test -f ".claude/skills/ref-to-art/references/phase3-generation.md" && echo OK`
 Expected: `OK` が出力される
 
 - [ ] **Step 4: コミットする**
@@ -358,7 +358,7 @@ EOF
 
 Expected: `ref-images/猫/raw/` に有効な画像ファイルが5枚以上保存されている。
 
-Run: `ls -la "D:/AI/workspace/ref-images/猫/raw" | wc -l`
+Run: `ls -la "ref-images/猫/raw" | wc -l`
 Expected: 5以上のファイルが存在する
 
 - [ ] **Step 2: Phase 2を手動実行する**
@@ -367,7 +367,7 @@ Expected: 5以上のファイルが存在する
 
 Expected: `ref-images/猫/selected/` にユーザーが選んだ枚数のファイルが存在する。
 
-Run: `ls -la "D:/AI/workspace/ref-images/猫/selected"`
+Run: `ls -la "ref-images/猫/selected"`
 Expected: 選んだ枚数分のファイルが存在する
 
 - [ ] **Step 3: Phase 3を手動実行する**
@@ -376,7 +376,7 @@ Expected: 選んだ枚数分のファイルが存在する
 
 Expected: `ref-images/猫/output/` に生成画像が保存され、`view_image` でユーザーに提示できる。
 
-Run: `ls -la "D:/AI/workspace/ref-images/猫/output"`
+Run: `ls -la "ref-images/猫/output"`
 Expected: 1枚以上のファイルが存在する
 
 - [ ] **Step 4: 検証中に見つかった問題を該当ファイルに反映する**
@@ -385,7 +385,7 @@ Expected: 1枚以上のファイルが存在する
 
 - [ ] **Step 5: 検証用に作成した一時データを整理する**
 
-Run: `rm -rf "D:/AI/workspace/ref-images/猫"`
+Run: `rm -rf "ref-images/猫"`
 Expected: テスト用フォルダが削除される（ユーザーが実データとして残したい場合は削除せず確認を取る）
 
 - [ ] **Step 6: 修正があればコミットする**
@@ -407,7 +407,7 @@ EOF
 ### Task 6: writing-skillsの観点で最終レビューする
 
 **Files:**
-- Modify: 必要に応じて `D:\AI\workspace\.claude\skills\ref-to-art\SKILL.md` および `references/*.md`
+- Modify: 必要に応じて `.claude\skills\ref-to-art\SKILL.md` および `references/*.md`
 
 **Interfaces:**
 - Consumes: Task 1〜5で完成した `ref-to-art` スキル一式
