@@ -80,4 +80,43 @@ if ($failures2.Count -gt 0) {
     exit 1
 }
 
+# --- Test case 3: .webp拡張子のファイルは収集・処理対象から除外される(GDI+がWebPをデコードできないため) ---
+$testDir3 = Join-Path $env:TEMP "ref-to-art-test-$(Get-Random)"
+New-Item -ItemType Directory -Path $testDir3 -Force | Out-Null
+
+foreach ($name in @("valid_c.png", "valid_d.png")) {
+    $bmp = New-Object System.Drawing.Bitmap 20, 20
+    $bmp.Save((Join-Path $testDir3 $name), [System.Drawing.Imaging.ImageFormat]::Png)
+    $bmp.Dispose()
+}
+
+# 中身は正常なPNGバイト列だが拡張子が.webpのファイル(拡張子フィルタで除外されるべき)
+$bmpWebp = New-Object System.Drawing.Bitmap 20, 20
+$bmpWebp.Save((Join-Path $testDir3 "sneaky.webp"), [System.Drawing.Imaging.ImageFormat]::Png)
+$bmpWebp.Dispose()
+
+$outFile3 = Join-Path $testDir3 "gallery.html"
+
+& "$PSScriptRoot\make-gallery.ps1" -ImageDir $testDir3 -OutFile $outFile3
+
+$html3 = Get-Content $outFile3 -Raw
+
+$failures3 = @()
+if (($html3 | Select-String -Pattern "<figure>" -AllMatches).Matches.Count -ne 2) {
+    $failures3 += "expected 2 <figure> tags (.webp file should be excluded)"
+}
+if ($html3 -match "sneaky") {
+    $failures3 += "sneaky.webp should not appear in the gallery"
+}
+if ($html3 -match "\.webp") {
+    $failures3 += ".webp should not appear anywhere in the gallery output"
+}
+
+Remove-Item $testDir3 -Recurse -Force
+
+if ($failures3.Count -gt 0) {
+    Write-Error ("FAILED (webp exclusion test):`n" + ($failures3 -join "`n"))
+    exit 1
+}
+
 Write-Output "PASSED"

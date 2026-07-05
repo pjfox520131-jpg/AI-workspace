@@ -7,7 +7,7 @@ param(
 Add-Type -AssemblyName System.Drawing
 
 $files = Get-ChildItem -Path $ImageDir -File |
-    Where-Object { $_.Extension -match '^\.(jpg|jpeg|png|webp)$' } |
+    Where-Object { $_.Extension -match '^\.(jpg|jpeg|png)$' } |
     Sort-Object Name
 
 $figures = @()
@@ -27,7 +27,8 @@ foreach ($f in $files) {
         $thumb.Save($ms, [System.Drawing.Imaging.ImageFormat]::Jpeg)
         $b64 = [Convert]::ToBase64String($ms.ToArray())
 
-        $figures += "<figure><img src='data:image/jpeg;base64,$b64' alt='$i'><figcaption>${i}: $($f.Name)</figcaption></figure>"
+        $escapedName = $f.Name -replace '&', '&amp;' -replace '<', '&lt;' -replace '>', '&gt;'
+        $figures += "<figure><img src='data:image/jpeg;base64,$b64' alt='$i'><figcaption>${i}: $escapedName</figcaption></figure>"
     } catch {
         continue
     } finally {
@@ -40,6 +41,6 @@ foreach ($f in $files) {
 
 $html = "<div style='display:flex;flex-wrap:wrap;gap:16px;'>`n" + ($figures -join "`n") + "`n</div>"
 
-$html | Out-File -FilePath $OutFile -Encoding utf8
+[System.IO.File]::WriteAllText($OutFile, $html)
 
-Write-Output "Generated gallery with $($files.Count) images: $OutFile"
+Write-Output "Generated gallery with $($figures.Count) images: $OutFile"

@@ -12,7 +12,7 @@
    curl -sL -o "ref-images/<テーマ>/raw/img_01.jpg" "<画像URL その1>"
    curl -sL -o "ref-images/<テーマ>/raw/img_02.jpg" "<画像URL その2>"
    ```
-   拡張子は元URLの拡張子に合わせる（.png / .webp 等）。
+   拡張子は元URLの拡張子に合わせる（.jpg / .jpeg / .png のいずれか。.webpはPowerShellの`System.Drawing`でデコードできないため対象外）。
 5. ダウンロード後、無効なファイル（HTMLエラーページが保存された、または極端に小さい）を除去する:
    ```bash
    find "ref-images/<テーマ>/raw" -type f -size -5k -delete
