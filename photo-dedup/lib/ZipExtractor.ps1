@@ -1,4 +1,4 @@
-function Expand-DcimArchive {
+﻿function Expand-DcimArchive {
     param(
         [Parameter(Mandatory)]
         [string]$ZipPath,

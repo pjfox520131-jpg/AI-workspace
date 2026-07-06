@@ -1,4 +1,4 @@
-function Find-DuplicateFileGroups {
+﻿function Find-DuplicateFileGroups {
     param(
         [Parameter(Mandatory)]
         [object[]]$Files
