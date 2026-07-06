@@ -28,7 +28,7 @@ function Find-DuplicateFileGroups {
     $byHash = $hashed | Group-Object Hash | Where-Object { $_.Count -gt 1 } | Sort-Object Name
 
     $groupId = 0
-    foreach ($hashGroup in $byHash) {
+    $result = foreach ($hashGroup in $byHash) {
         $groupId++
         foreach ($item in $hashGroup.Group) {
             [PSCustomObject]@{
@@ -41,4 +41,6 @@ function Find-DuplicateFileGroups {
             }
         }
     }
+
+    return ,@($result)
 }
