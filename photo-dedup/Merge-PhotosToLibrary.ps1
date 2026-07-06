@@ -28,7 +28,12 @@ foreach ($source in $sources) {
         continue
     }
 
-    $files = Get-ChildItem -Path $source.Path -Recurse -File -ErrorAction SilentlyContinue
+    $files = Get-ChildItem -Path $source.Path -Recurse -File -ErrorAction SilentlyContinue -ErrorVariable enumErrors
+    if ($enumErrors) {
+        foreach ($err in $enumErrors) {
+            Write-Warning "列挙中にエラーが発生したためスキップ: $($err.TargetObject) - $($err.Exception.Message)"
+        }
+    }
     Write-Host "$($source.Name): $($files.Count) 件を処理します..."
 
     foreach ($file in $files) {
