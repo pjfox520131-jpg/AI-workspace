@@ -20,6 +20,10 @@ $sources = @(
 
 Write-Host "対象ファイルを収集しています..."
 $allFiles = foreach ($source in $sources) {
+    if (-not (Test-Path -Path $source.Path)) {
+        Write-Warning "収集元フォルダが見つかりません: $($source.Name) ($($source.Path))"
+        continue
+    }
     Get-ChildItem -Path $source.Path -Recurse -File -ErrorAction SilentlyContinue |
         ForEach-Object {
             [PSCustomObject]@{
