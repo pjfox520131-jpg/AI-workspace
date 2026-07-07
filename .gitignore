@@ -1,0 +1,5 @@
+# 顧客・現場の業務データ(社外秘のため公開リポジトリには含めない)
+projects/
+
+# PCローカルの許可設定(共有不要)
+.claude/settings.local.json
