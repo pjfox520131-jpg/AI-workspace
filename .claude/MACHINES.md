@@ -20,8 +20,21 @@ Googleドライブ同期の対象外。そのため、どちらのPCにどのス
 
 ### DESKTOP-540LT6T（会社PC）
 - ユーザー: hidek
-- 最終更新: 2026-07-06
+- 最終更新: 2026-07-08
 - ✅ `SETUP_COMPANY_PC.md` の手順1・2・4 完了。3は下記の通り事情が異なる。
+
+**Git連携(2026-07-08導入)**
+- `G:\マイドライブ\AIworkspace` にこのPCで`git init`し、`origin`として自宅PC側と同じGitHubリポジトリ
+  `https://github.com/pjfox520131-jpg/AI-workspace.git`(Public)を追加。既存のローカルファイルと
+  自宅PC側の履歴を`--allow-unrelated-histories`でマージし、コミット者は自宅PC側に合わせて
+  `pjfox520131-jpg <pjfox520131@gmail.com>`（このリポジトリのみのローカル設定、グローバル設定は変更していない）。
+- `.claude/CLAUDE.md`は両PC版の内容を統合済み(会社PC独自の「ユーザーについて/応答スタイル/禁止事項」＋
+  自宅PC側のより詳細なUI作業・プロジェクト化判断基準)。以後は両PCともこの1ファイルをgit経由で共有する。
+- `.gitignore`で`projects/`（顧客名・工程表・PDF等の社外秘データ）と`.claude/settings.local.json`
+  （PCローカルの許可設定）を除外済み。**リポジトリがPublicなため、`projects/`配下は今後も絶対に
+  git管理に含めないこと。**
+- `git push`は`~/.claude/settings.json`のdenyリストでブロックされる設定のため、push自体はユーザーが
+  手動実行する運用(2026-07-08にユーザーが実行し反映確認済み)。
 
 **導入済みスキル(`~/.claude/skills/`)**
 - ノーション保存
