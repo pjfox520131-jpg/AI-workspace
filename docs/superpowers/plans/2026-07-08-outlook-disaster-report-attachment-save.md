@@ -1,5 +1,7 @@
 # Outlook【災害速報】メール添付ファイル自動保存 Implementation Plan
 
+> **⚠️ 撤回済み(2026-07-08)**: 全5タスク実装・レビューまで完了させたが、その後2025-07-01から稼働中の既存VBAマクロ(`C:\Users\hidek\Documents\他社災害事例`へ保存)の存在が判明し、この計画で作った`scripts/outlook-disaster-report/`一式(save-attachments.ps1・run.cmd)とデスクトップショートカットは削除した。M:ドライブへ保存済みの46ファイルはユーザー指示によりそのまま残置。経緯は`.claude/MACHINES.md`参照。**この計画書は経緯記録として残す。以後の実装の参考にしないこと。**
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Outlookの3アカウント(受信トレイ)に届く件名「【災害速報】」メールの添付ファイルを、共有フォルダ`M:\...\05-07_他社災害事例\<年>\`へ自動保存する。過去分の一括保存と、PCログオン時の自動継続保存を同じPowerShellスクリプトで実現する。

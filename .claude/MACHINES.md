@@ -69,9 +69,13 @@ Googleドライブ同期の対象外。そのため、どちらのPCにどのス
 - 同ファイルに permissions.deny を新設: sudo/ssh/passwd/env/rsync/scp/nc/nmap等の危険コマンドと`git push`を拒否(Bash・PowerShell両方)
 - プロジェクトローカル(`g:\マイドライブ\AIworkspace\.claude\settings.local.json`)は、このAIworkspaceプロジェクト固有の一回限りの許可(Excel検出、nlmリポジトリ取得手順、特定ドメイン等)18件のみに縮小
 
-**Outlook【災害速報】添付ファイル保存(2026-07-08)**
-- `scripts/outlook-disaster-report/save-attachments.ps1`: Outlook COM経由で3ストア(`hideki.takeuchi@nikkaiplant.com` / `nikkait@viola.ocn.ne.jp - outlook` / `info`)の受信トレイから件名「【災害速報】」のメールを検索し、添付ファイルを`M:\全社共有\file\05_安全衛生推進室_フォルダ整理及び管理者_takeuchi_arimune\05-07_他社災害事例\<年>\`へ保存する。過去分46件を保存済み、冪等性(再実行での重複保存なし)を確認済み。設計・計画は`docs/superpowers/specs/2026-07-08-outlook-disaster-report-attachment-save-design.md`・`docs/superpowers/plans/2026-07-08-outlook-disaster-report-attachment-save.md`を参照。
-- **自動化(タスクスケジューラでのログオン時実行)は、このPCで`schtasks /create`・`Register-ScheduledTask`ともに`Access is denied`となり断念**(会社管理PCのポリシー制限と推測)。代わりに`scripts/outlook-disaster-report/run.cmd`をデスクトップショートカット(`災害速報_添付保存.lnk`、このPCローカル・git管理外)からダブルクリックする手動運用にしている。将来タスクスケジューラ登録権限が得られれば、spec記載のコマンドで自動化に切り替え可能。
+**Outlook【災害速報】添付ファイル保存 — 既存VBAマクロが正、新規PowerShell版は撤回(2026-07-08)**
+- **正の仕組みはOutlook VBAマクロ**: `ThisOutlookSession`に実装済みの`Application_NewMailEx`イベントで、件名「災害速報」(括弧なし)かつ差出人が特定のkobelco担当者のメールを検知し、添付PDFを`C:\Users\hidek\Documents\他社災害事例`へ`yyyyMMdd_元名.pdf`形式で自動保存する(Outlook起動中は常時稼働、PNG除外、同名は`_1`連番)。2025-07-01から現在まで継続稼働中(2025年当初はOneDriveの容量問題でローカル保存に切替済み)。詳細は2026-07-01付Notionセッションログ「Outlook 災害速報メール 添付自動保存」参照。
+- **2026-07-08、上記の存在を把握しないまま同じ依頼が来て、別方式(PowerShell + `M:\全社共有\...\05-07_他社災害事例\<年>\`への保存、`scripts/outlook-disaster-report/`)を新規構築してしまった。** 判明後、ユーザー判断で「ローカルDocumentsを正とし、M:ドライブ版の仕組みは削除」となった。
+  - `scripts/outlook-disaster-report/`配下のスクリプト一式・run.cmd・デスクトップショートカット(`災害速報_添付保存.lnk`)は削除済み
+  - **M:ドライブへ保存した46件のファイルはユーザーの指示によりそのまま残置**(削除していない)。今後はここへの新規保存は行われない(仕組みを撤去したため)
+  - 設計・計画書(`docs/superpowers/specs/2026-07-08-...`・`docs/superpowers/plans/2026-07-08-...`)は経緯記録として残している
+- **教訓**: 同種の依頼を受けたら、まずNotionセッションログDB(`カテゴリ`=メール自動化、`関連プロジェクト`)を検索し、既存の仕組みがないか確認してから着手すること。[[notion-session-log]]参照。
 
 ### Belial（自宅PC）
 - ユーザー: dc5-i
