@@ -210,60 +210,57 @@ git commit -m "chore: Outlook添付保存スクリプトのログファイルを
 **Interfaces:**
 - Consumes: Task 1の`save-attachments.ps1`、Task 2で保存済みのファイル群
 
-- [ ] **Step 1: スクリプトをもう一度実行する**
+- [x] **Step 1: スクリプトをもう一度実行する**
 
-Run:
-```
-powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\outlook-disaster-report\save-attachments.ps1"
-```
-Expected: エラーなく終了する
+実行結果: エラーなく終了(2026-07-08 11:13:20)
 
-- [ ] **Step 2: 今回は新規保存が0件であることを確認する**
+- [x] **Step 2: 今回は新規保存が0件であることを確認する**
 
-Run:
-```
-powershell -NoProfile -Command "Get-Content scripts\outlook-disaster-report\log.txt -Tail 5"
-```
-Expected: 最終行が `完了: 保存=0 件, スキップ=N 件, エラー=0 件` の形式で、`スキップ`の件数がTask 2で保存した合計件数と一致する(=同じファイルを再保存していない)
+実行結果: `完了: 保存=0 件, スキップ=66 件, エラー=0 件`。スキップ66件は直前の実行(Task 2 2回目)での処理総数(保存39件+スキップ27件=66件)と一致し、冪等性を確認した。
 
 ---
 
-### Task 4: Windowsタスクスケジューラへログオン時実行として登録する
+### Task 4: Windowsタスクスケジューラへログオン時実行として登録する — 実施結果: ブロックされ、手動実行方式に変更
 
-**Files:**
-- (システム設定のみ、リポジトリ内のファイル変更なし)
+**当初の計画(実施できず)**
 
-**Interfaces:**
-- Consumes: Task 1の`save-attachments.ps1`の絶対パス
-
-- [ ] **Step 1: タスクを登録する**
-
-Run:
 ```
 schtasks /create /tn "OutlookDisasterReportSave" /tr "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"G:\マイドライブ\AIworkspace\scripts\outlook-disaster-report\save-attachments.ps1\"" /sc onlogon /delay 0005:00 /rl limited
 ```
-Expected: `成功: 予約タスク "OutlookDisasterReportSave" は正しく作成されました。`
-(`/sc onlogon`はログオンユーザーのセッション内でのみ動作するトリガーのため、追加のログオン要否設定は不要。`/delay 0005:00`でログオンから5分待ってOutlookの起動猶予を作る)
 
-- [ ] **Step 2: 登録内容を確認する**
+`schtasks /create`・`Register-ScheduledTask`のいずれも`ERROR: Access is denied.`(`Register-ScheduledTask`側はWMI経由で`HRESULT 0x80070005`)で失敗。管理者グループのメンバーではあるがUACにより非昇格状態(`Group used for deny only`)であり、このPC(DESKTOP-540LT6T、会社管理PC)ではタスクスケジューラへの新規タスク登録がポリシーで制限されていると判断した。ユーザーに確認したところ、自動化は保留し手動実行で運用する方針となった。
+
+**実施した代替策**
+
+- [x] **Step 1: ダブルクリック起動用のバッチファイルを作成する**
+
+`scripts/outlook-disaster-report/run.cmd`を作成:
+
+```cmd
+@echo off
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0save-attachments.ps1"
+```
+
+- [x] **Step 2: 動作確認する**
 
 Run:
 ```
-schtasks /query /tn "OutlookDisasterReportSave" /v /fo list
+cmd /c "G:\マイドライブ\AIworkspace\scripts\outlook-disaster-report\run.cmd"
 ```
-Expected: `トリガー`が`ログオン時`、`遅延時間`が`0005:00`相当になっていること、`実行するタスク`にTask 1のスクリプトパスが含まれていること
+結果: `完了: 保存=0 件, スキップ=66 件, エラー=0 件`(正常終了、ログにも追記された)
 
-- [ ] **Step 3: 手動でタスクを起動して動作確認する**
+- [x] **Step 3: デスクトップにショートカットを作成する**
 
-Run:
+`WScript.Shell` COMで`C:\Users\hidek\Desktop\災害速報_添付保存.lnk`を作成し、`run.cmd`を指すよう設定した(このPC固有のローカル設定、git管理対象外)。
+
+- [x] **Step 4: `run.cmd`をコミットする**
+
+```bash
+git add scripts/outlook-disaster-report/run.cmd
+git commit -m "feat: Outlook添付保存スクリプトのダブルクリック起動用run.cmdを追加"
 ```
-schtasks /run /tn "OutlookDisasterReportSave"
-```
-数秒〜数分待ってから:
-```
-powershell -NoProfile -Command "Get-Content scripts\outlook-disaster-report\log.txt -Tail 5"
-```
-Expected: 新しい実行時刻のログ行が追記されている(`完了: 保存=0 件, ...`であれば正常。この時点で新規メールがなければ0件保存が正しい結果)
+
+**今後タスクスケジューラ登録権限が得られた場合**: 上記「当初の計画」のコマンドをそのまま実行すれば自動化に切り替えられる(スクリプト自体の変更は不要)。
 
 ---
 
