@@ -81,9 +81,15 @@ foreach ($storeName in $TargetStores) {
                 if (Test-IsHiddenAttachment -Attachment $att) {
                     continue
                 }
+                if ($att.FileName -match '[\\/]|\.\.') {
+                    Write-Log "エラー: 不正なファイル名のためスキップ (Subject=$($item.Subject), FileName=$($att.FileName))"
+                    $errorCount++
+                    continue
+                }
                 $destPath = Join-Path $yearFolder $att.FileName
                 if (Test-Path $destPath) {
                     $skippedCount++
+                    Write-Log "スキップ(既存): $destPath"
                 } else {
                     $att.SaveAsFile($destPath)
                     $savedCount++
