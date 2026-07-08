@@ -12,10 +12,10 @@ Outlookには神鋼グループから件名「【災害速報】」で災害・�
 
 **対象アカウント(Outlookストア)**
 - `hideki.takeuchi@nikkaiplant.com`
-- `nikkait@viola.ocn.ne.jp`
+- `nikkait@viola.ocn.ne.jp - outlook`(Outlook上の表示名は末尾に` - outlook`が付く)
 - `info`
 
-上記以外のストア(`dc5-integra@fuga.ocn.ne.jp`、`安全衛生推進委員会`、`nikkaih@apricot.ocn.ne.jp`)は対象外。
+上記以外のストア(`dc5-integra@fuga.ocn.ne.jp`、`安全衛生推進委員会`、`nikkaih@apricot.ocn.ne.jp - outlook`)は対象外。
 
 **保存先**
 

@@ -3,3 +3,6 @@ projects/
 
 # PCローカルの許可設定(共有不要)
 .claude/settings.local.json
+
+# Outlook添付保存スクリプトの実行ログ(ローカル・増分のみ)
+scripts/outlook-disaster-report/log.txt

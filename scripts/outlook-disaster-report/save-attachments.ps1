@@ -2,7 +2,7 @@
 
 $TargetStores = @(
     "hideki.takeuchi@nikkaiplant.com",
-    "nikkait@viola.ocn.ne.jp",
+    "nikkait@viola.ocn.ne.jp - outlook",
     "info"
 )
 $SubjectKeyword = "【災害速報】"

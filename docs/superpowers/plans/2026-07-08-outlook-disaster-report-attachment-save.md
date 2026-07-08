@@ -11,7 +11,7 @@
 ## Global Constraints
 
 - 対象メール: 件名に「【災害速報】」を含む(受信トレイのみ、括弧なしの類似件名は対象外)
-- 対象ストア: `hideki.takeuchi@nikkaiplant.com` / `nikkait@viola.ocn.ne.jp` / `info`
+- 対象ストア: `hideki.takeuchi@nikkaiplant.com` / `nikkait@viola.ocn.ne.jp - outlook` / `info`(2026-07-08 実行時に判明した実際の表示名に修正済み)
 - 保存先: `M:\全社共有\file\05_安全衛生推進室_フォルダ整理及び管理者_takeuchi_arimune\05-07_他社災害事例\<受信年(西暦4桁)>\`(フラット格納)
 - 重複ファイル名は上書きせずスキップする
 - 状態管理(処理済みフラグ等)は持たない
@@ -38,7 +38,7 @@ $ErrorActionPreference = "Stop"
 
 $TargetStores = @(
     "hideki.takeuchi@nikkaiplant.com",
-    "nikkait@viola.ocn.ne.jp",
+    "nikkait@viola.ocn.ne.jp - outlook",
     "info"
 )
 $SubjectKeyword = "【災害速報】"
