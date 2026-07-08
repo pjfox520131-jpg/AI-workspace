@@ -161,44 +161,25 @@ git commit -m "feat: Outlook【災害速報】メール添付ファイル保存�
 **Interfaces:**
 - Consumes: Task 1で作成した `save-attachments.ps1`
 
-- [ ] **Step 1: スクリプトを実行する**
+- [x] **Step 1: スクリプトを実行する**
 
-Run:
-```
-powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\outlook-disaster-report\save-attachments.ps1"
-```
-Expected: エラーなく終了する(数分かかる可能性がある。Outlookが未起動なら自動的に起動する)
+実行結果: 1回目の実行で `エラー: ストアが見つかりません (nikkait@viola.ocn.ne.jp)` が発生(store display nameの実際の値が`nikkait@viola.ocn.ne.jp - outlook`だった不具合。詳細は本ファイルの結果欄・spec参照)。スクリプトを修正し再実行してエラー0件で完了した。
 
-- [ ] **Step 2: ログ内容を確認する**
+- [x] **Step 2: ログ内容を確認する**
 
-Run:
-```
-powershell -NoProfile -Command "Get-Content scripts\outlook-disaster-report\log.txt -Tail 20"
-```
-Expected: 最終行が `完了: 保存=N 件, スキップ=0 件, エラー=0 件` の形式で、`N` が概ね65件前後(受信トレイの該当メール数と添付本数に依存。エラーが0件であること)
+実行結果(不具合修正後の再実行): `完了: 保存=39 件, スキップ=27 件, エラー=0 件`(1回目の部分実行分と合わせ、累計保存39+7=46件)
 
-- [ ] **Step 3: 保存先フォルダの中身を確認する**
+- [x] **Step 3: 保存先フォルダの中身を確認する**
 
-Run:
-```
-powershell -NoProfile -Command "Get-ChildItem 'M:\全社共有\file\05_安全衛生推進室_フォルダ整理及び管理者_takeuchi_arimune\05-07_他社災害事例' -Directory | Sort-Object Name"
-```
-Expected: `2022`, `2023`, `2025`, `2026` など、実際にメールが存在する年のフォルダが作成されており、各フォルダの中に日付・会社名を含むPDF等のファイルが入っている
+実行結果: `2022`(2件)、`2023`(37件)、`2026`(7件)の年別フォルダが作成され、計46件のPDF等が保存されていることを確認した。対象期間内に2024・2025年受信の該当メールは存在しなかった。
 
-- [ ] **Step 4: `.gitignore`にログファイルを追加する**
+- [x] **Step 4: `.gitignore`にログファイルを追加する**
 
-`scripts/outlook-disaster-report/log.txt` は実行のたびに増え続けるローカルログであり、git管理対象にしない。リポジトリ直下の`.gitignore`に以下を追記する。
+`.gitignore`に`scripts/outlook-disaster-report/log.txt`を追記した(実施済み、コミット済み)。
 
-```
-scripts/outlook-disaster-report/log.txt
-```
+- [x] **Step 5: コミットする**
 
-- [ ] **Step 5: コミットする**
-
-```bash
-git add .gitignore
-git commit -m "chore: Outlook添付保存スクリプトのログファイルをgitignoreに追加"
-```
+実施済み(コミット `ff0eede` で.gitignore追加とstore名不具合修正をまとめてコミット)。
 
 ---
 
@@ -272,25 +253,14 @@ git commit -m "feat: Outlook添付保存スクリプトのダブルクリック�
 **Interfaces:**
 - (なし。ドキュメント更新のみ)
 
-- [ ] **Step 1: MACHINES.mdのDESKTOP-540LT6Tセクションに追記する**
+- [x] **Step 1: MACHINES.mdのDESKTOP-540LT6Tセクションに追記する**
 
-`.claude/MACHINES.md`の`### DESKTOP-540LT6T（会社PC）`セクション末尾に、以下の見出しと内容を追加する(既存の`**パーミッション設定**`見出しの後ろに追加):
+Task 4がタスクスケジューラ登録から手動実行(`run.cmd`+デスクトップショートカット)方式へ変更になったため、当初想定していた「登録済みタスクスケジューラ」の内容ではなく、実際の運用状態(スクリプトの場所・対象・保存件数・自動化が保留になった理由・代替の手動実行手段)を記録した。実際に追記した内容は`.claude/MACHINES.md`の`### DESKTOP-540LT6T（会社PC）`セクション、`**パーミッション設定**`見出しの後ろの`**Outlook【災害速報】添付ファイル保存(2026-07-08)**`を参照。
 
-```markdown
+- [x] **Step 2: 更新後の`最終更新`日付を確認する**
 
-**登録済みタスクスケジューラ(2026-07-08)**
-- タスク名: `OutlookDisasterReportSave`
-- 内容: `scripts/outlook-disaster-report/save-attachments.ps1` をログオン時(5分遅延)に自動実行し、Outlookの【災害速報】メール添付を`M:\全社共有\file\05_安全衛生推進室_フォルダ整理及び管理者_takeuchi_arimune\05-07_他社災害事例\<年>\`へ保存する。設計は`docs/superpowers/specs/2026-07-08-outlook-disaster-report-attachment-save-design.md`を参照。
-- このタスクはこのPC固有のローカル設定であり、他PCには登録されていない。
-```
+`- 最終更新: 2026-07-08`は既に作業日と一致していたため変更不要だった。
 
-- [ ] **Step 2: 更新後の`最終更新`日付を確認する**
+- [x] **Step 3: コミットする**
 
-`### DESKTOP-540LT6T（会社PC）`セクション内の`- 最終更新: 2026-07-08`が現在の作業日と一致していることを確認する(既に2026-07-08であれば変更不要)
-
-- [ ] **Step 3: コミットする**
-
-```bash
-git add .claude/MACHINES.md
-git commit -m "docs: OutlookDisasterReportSaveタスクスケジューラ登録をMACHINES.mdに記録"
-```
+実施済み(コミット `7cb7258`)。
