@@ -69,6 +69,10 @@ Googleドライブ同期の対象外。そのため、どちらのPCにどのス
 - 同ファイルに permissions.deny を新設: sudo/ssh/passwd/env/rsync/scp/nc/nmap等の危険コマンドと`git push`を拒否(Bash・PowerShell両方)
 - プロジェクトローカル(`g:\マイドライブ\AIworkspace\.claude\settings.local.json`)は、このAIworkspaceプロジェクト固有の一回限りの許可(Excel検出、nlmリポジトリ取得手順、特定ドメイン等)18件のみに縮小
 
+**Outlook【災害速報】添付ファイル保存(2026-07-08)**
+- `scripts/outlook-disaster-report/save-attachments.ps1`: Outlook COM経由で3ストア(`hideki.takeuchi@nikkaiplant.com` / `nikkait@viola.ocn.ne.jp - outlook` / `info`)の受信トレイから件名「【災害速報】」のメールを検索し、添付ファイルを`M:\全社共有\file\05_安全衛生推進室_フォルダ整理及び管理者_takeuchi_arimune\05-07_他社災害事例\<年>\`へ保存する。過去分46件を保存済み、冪等性(再実行での重複保存なし)を確認済み。設計・計画は`docs/superpowers/specs/2026-07-08-outlook-disaster-report-attachment-save-design.md`・`docs/superpowers/plans/2026-07-08-outlook-disaster-report-attachment-save.md`を参照。
+- **自動化(タスクスケジューラでのログオン時実行)は、このPCで`schtasks /create`・`Register-ScheduledTask`ともに`Access is denied`となり断念**(会社管理PCのポリシー制限と推測)。代わりに`scripts/outlook-disaster-report/run.cmd`をデスクトップショートカット(`災害速報_添付保存.lnk`、このPCローカル・git管理外)からダブルクリックする手動運用にしている。将来タスクスケジューラ登録権限が得られれば、spec記載のコマンドで自動化に切り替え可能。
+
 ### Belial（自宅PC）
 - ユーザー: dc5-i
 - 最終更新: 2026-07-05
