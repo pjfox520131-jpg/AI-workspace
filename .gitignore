@@ -2,3 +2,4 @@ photo-dedup/_dcim_extracted/
 photo-dedup/duplicates_*.csv
 sf6/replays/*
 !sf6/replays/.gitkeep
+.worktrees/
