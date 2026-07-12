@@ -1,7 +1,7 @@
 ##### ヴァイパー
 
 - バーニングキック(236K、弱中強)  
-    　- ガードされて-2F。密着なら**小技で暴れるか投げることも可能**(2026-07時点情報)(出典: https://dood.gg/street-fighter-6/cviper/measures/ , https://hiyoko-lab.com/streetfighter6_hiyoko/c-viper_burningkick/)
+    　- ガードされて-2Fだが、**確定反撃は無い**("no punish available")(2026-07時点情報)(出典: https://dood.gg/street-fighter-6/cviper/measures/ , https://hiyoko-lab.com/streetfighter6_hiyoko/c-viper_burningkick/)
 
 - バーニングキック地上OD版(236KK)  
     　- ガードされて-4Fで確定反撃が入る(2026-07時点情報)(出典: https://ultimateframedata.com/sf6/cviper , https://note.com/nimparo/n/n5b1f56ba8543)
