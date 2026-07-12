@@ -25,17 +25,17 @@
 - 天昇脚（スタンダード春麗の対空技）  
     　- 発生：小5F/中7F/大9F/OD6F（OD版は1-7F完全無敵）  
     　- **ガードされると全て大幅不利（-37f〜-57f）**なので、暴れ潰しとして振ってきた天昇脚をガードできたら大きく踏み込んで確定反撃を取れる  
-    　- (2026-07時点情報 / 出典: <https://ultimateframedata.com/sf6/chunli>)
+    　- (2026-07時点情報)(出典: https://ultimateframedata.com/sf6/chunli)
 
 - 気功拳のガード時フレーム  
     　- 小-3f/中-3f/大-2f、**OD版は+5fで春麗側有利**になる点に注意（OD気功拳をガードした後は暴れない）  
-    　- (2026-07時点情報 / 出典: <https://ultimateframedata.com/sf6/chunli>)
+    　- (2026-07時点情報)(出典: https://ultimateframedata.com/sf6/chunli)
 
 - 春麗のジャンプ発生は44Fで、**大半のキャラより2F遅い**  
     　- 見てからの対空や置き技が間に合いやすいので、無理に飛びを我慢する必要は薄い  
-    　- (2026-07時点情報 / 出典: <https://dood.gg/street-fighter-6/chunli/measures/>)
+    　- (2026-07時点情報)(出典: https://dood.gg/street-fighter-6/chunli/measures/)
 
 - 小Pガード後の暴れ返し目安  
     　- 小Pをガードした後は**7F以下の中攻撃なら暴れ返しが間に合う**目安がある  
     　- 小P>4中P のような入れ込みもあるので、割り込みが間に合わない場合はガード継続を優先する  
-    　- (2026-07時点情報 / 出典: <https://dood.gg/street-fighter-6/chunli/measures/>)
+    　- (2026-07時点情報)(出典: https://dood.gg/street-fighter-6/chunli/measures/)
