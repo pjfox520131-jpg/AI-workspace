@@ -3,3 +3,4 @@ photo-dedup/duplicates_*.csv
 sf6/replays/*
 !sf6/replays/.gitkeep
 .worktrees/
+claude-voice/.enabled
