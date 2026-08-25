@@ -68,6 +68,12 @@ Googleドライブ同期の対象外。そのため、どちらのPCにどのス
 - Google Drive: 接続確認済み(2026-07-03)。同じくclaude.aiアカウント統合。
 - Gmail: 接続確認済み(2026-07-03、再認証実施済み)。
 
+**音声読み上げ(claude-voice)は対象外(2026-08-25)**
+自宅PC(Belial)が2026-08-06に開発したVOICEVOX読み上げ連携(claude-voice、Stopフック経由)は、
+会社PC(このPC)には導入しない方針をユーザーが明示。会社環境のため音声出力は不要。
+今後MACHINES.md/Notion同期ページの差分チェックで「自宅PC側のclaude-voiceが未同期」と検出しても、
+これは意図的な対象外であり同期を促す必要はない。
+
 **パーミッション設定(2026-07-06 整理)**
 - 自宅PC(Belial)の2026-07-05整理と同じ方針で実施。ただし`permissions-audit`プラグイン(makikub-plugins)導入は、自動モード判定が「ユーザー未指定の第三者マーケットプレイス追加」としてブロックしたため見送り、settings.jsonの手作業整理のみ実施。
 - `~/.claude/settings.json`(グローバル)に permissions ブロックを新設(従来は未設定): プロジェクトローカルに溜まっていた汎用許可(WebSearch、nlm/go/gh等のCLIコマンド、getdesign関連等)を移動、Notion MCP(18個)→`mcp__claude_ai_Notion__*`、Gmail MCP(3個)→`mcp__claude_ai_Gmail__*`に統合、git参照系・ls/cat/grep/jq/find等の安全な読み取りコマンドを追加
