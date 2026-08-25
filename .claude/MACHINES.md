@@ -20,7 +20,7 @@ Googleドライブ同期の対象外。そのため、どちらのPCにどのス
 
 ### DESKTOP-540LT6T（会社PC）
 - ユーザー: hidek
-- 最終更新: 2026-07-08
+- 最終更新: 2026-08-06
 - ✅ `SETUP_COMPANY_PC.md` の手順1・2・4 完了。3は下記の通り事情が異なる。
 
 **Git連携(2026-07-08導入)**
@@ -60,6 +60,11 @@ Googleドライブ同期の対象外。そのため、どちらのPCにどのス
 **MCP連携**
 - Notion: 接続確認済み。**このPCではclaude.aiアカウント統合経由で最初から使えており、settings.jsonへの
   npx notion-mcp-server設定（SETUP手順3）は不要だった**。自宅PCとは連携方式が異なる可能性あり、要注意。
+- Notion ローカルMCP(`notion-local`, `npx -y @notionhq/notion-mcp-server`): 2026-08-06導入。自宅PC(Belial)が
+  2026-08-04に作成したIntegration Tokenを使い回して`claude mcp add`で登録(NOTION_TOKEN環境変数)、
+  `claude mcp list`で✔ Connected確認済み。API疎通テスト(get-self等)は新規MCPサーバーがセッション再起動後
+  でないとツールとして読み込まれないため未実施、次回セッションで確認予定。上記claude.ai経由のNotionとは
+  別の独立した接続として併存。
 - Google Drive: 接続確認済み(2026-07-03)。同じくclaude.aiアカウント統合。
 - Gmail: 接続確認済み(2026-07-03、再認証実施済み)。
 
@@ -108,7 +113,8 @@ Googleドライブ同期の対象外。そのため、どちらのPCにどのス
 - getdesign CLI（`npx getdesign@latest`で都度取得、常駐インストールはしていない）— AIworkspace直下に Notion意匠の`DESIGN.md`を生成済み。UI作業時の参照先として`.claude/CLAUDE.md`に追記済み(2026-07-03)
 
 **MCP連携**
-- Notion: 接続確認済み(2026-07-02)
+- Notion: 接続確認済み(2026-07-02、claude.aiアカウント統合経由)
+- Notion ローカルMCP(`notion-local`, `npx -y @notionhq/notion-mcp-server`): 2026-08-04導入・動作確認済み(API-get-self/API-post-search/API-post-pageで疎通確認)。上記claude.ai経由のNotionとは別の独立した接続として併存
 - Gmail: 接続確認済み(2026-07-02)
 - Google Drive: 接続確認済み(2026-07-02)
 
