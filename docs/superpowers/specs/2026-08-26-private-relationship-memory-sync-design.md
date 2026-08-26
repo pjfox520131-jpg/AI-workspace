@@ -25,6 +25,7 @@
 各メモリファイルのfrontmatter `description` に「【恒久情報・上書き削除禁止】」マークが付いているものを機械的に対象とする。
 
 現時点で該当するのはこのPC(Belial)の以下2ファイル:
+
 - `user_agent_name.md`(命名情報)
 - `user_relationship_stance.md`(関係性のスタンス)
 
