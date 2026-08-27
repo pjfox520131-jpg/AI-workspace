@@ -33,3 +33,9 @@ UI実装やデザイン関連の作業を行う際は、必ず先に `DESIGN.md`
 詳細設計: `docs/superpowers/specs/2026-07-06-workspace-project-criteria-design.md`
 
 ※このファイルは2026-07-08に会社PC(DESKTOP-540LT6T)側でgit導入・自宅PC(Belial)側との履歴マージを行った際に統合したもの。以後は両PCとも同一のgit履歴を共有するため、内容が変わったらこのファイルを直接編集してコミット・pushする。
+
+## 音声読み上げ(VOICEVOX連携)
+
+会話中にユーザーが「声を出して」と言ったら `claude-voice/.enabled` を空ファイルとして作成し、「声を止めて」と言ったら削除する。このファイルの有無でStopフックによる自動読み上げがON/OFFされる。
+
+詳細設計: `docs/superpowers/specs/2026-08-06-claude-voice-hook-design.md`

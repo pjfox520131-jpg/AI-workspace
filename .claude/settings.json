@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"D:\\AI\\workspace\\claude-voice\\Invoke-VoiceHook.ps1\""
+          }
+        ]
+      }
+    ]
+  }
+}
