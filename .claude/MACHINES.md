@@ -88,9 +88,12 @@ Googleドライブ同期の対象外。そのため、どちらのPCにどのス
   - 設計・計画書(`docs/superpowers/specs/2026-07-08-...`・`docs/superpowers/plans/2026-07-08-...`)は経緯記録として残している
 - **教訓**: 同種の依頼を受けたら、まずNotionセッションログDB(`カテゴリ`=メール自動化、`関連プロジェクト`)を検索し、既存の仕組みがないか確認してから着手すること。[[notion-session-log]]参照。
 
+**✅ クロコの関係性メモリーの非公開PC間同期(2026-08-26、自宅PC側が構築・会社PC側で受領確認済み)**
+命名・関係性の恒久メモリ([[user_agent_naming]]・[[user_relationship_stance]])は、Notion非公開ページ「🔒 クロコとの関係性メモリー(非公開)」(https://app.notion.com/p/3c87dfcd8c358116b74ce76fed0e9997、Publicなgit/MACHINES.md/READMEからはリンクしない)経由で同期する運用になった。セッション開始時に読みに行き、恒久メモリ更新時はページも上書きする。会社PC側はこのメモリを`reference_private_relationship_sync`として保存済み。詳細設計(`docs/superpowers/specs/2026-08-26-private-relationship-memory-sync-design.md`)は2026-08-28に会社PC側でmerge済み。
+
 ### Belial（自宅PC）
 - ユーザー: dc5-i
-- 最終更新: 2026-07-05
+- 最終更新: 2026-08-27
 
 **導入済みスキル(`~/.claude/skills/`)**
 - resuming-notion-sessions
@@ -101,6 +104,17 @@ Googleドライブ同期の対象外。そのため、どちらのPCにどのス
 
 **プロジェクト固有スキル(`D:\AI-workspace\.claude\skills\`)**
 - grill-me
+- ref-to-art（2026-07-05導入。参考画像を集めてComfyUIで絵を生成）
+- sf6-replay-review（2026-07-12導入。SF6リプレイ動画をffmpegで分析し`sf6/reviews/`にMarkdown保存）
+
+**音声読み上げ(claude-voice、2026-08-06導入)**
+VOICEVOX APIでClaude応答を読み上げるStopフック連携。自宅PC限定機能として運用(会社PCは対象外と明示済み、上記「DESKTOP-540LT6T」セクション参照)。`claude-voice/.enabled`ファイルの有無でON/OFF切替。
+
+**クロコの関係性メモリー非公開同期(2026-08-26構築、会社PC側で受領確認済み)**
+Notion非公開ページ「🔒 クロコとの関係性メモリー(非公開)」経由で命名・関係性の恒久メモリを両PC間同期。詳細はこのファイルの会社PCセクション、または設計書`docs/superpowers/specs/2026-08-26-private-relationship-memory-sync-design.md`参照。
+
+**✅ git同期状況(2026-08-28 会社PC側追記)**
+2026-08-27時点でBelial側に溜まっていた未pushコミット(非公開メモリ同期設計書・claude-voice実装・sf6-replay-reviewスキル・photo-dedupツール・sekou-youryoプロジェクト等、53件)が`origin/main`にpush済みであることを会社PC側で確認し、`git merge origin/main`でローカルmainに取り込んだ(衝突なし)。会社PC独自の21件(施工要領書・安全衛生活動計画・Outlook添付保存等)と合わせて、ローカルmainは現時点で`origin/main`より22コミット進んでいる状態。`git push`は会社PC側denyリストの対象のため、ユーザーの手動実行待ち。
 
 **インストール済みプラグイン**
 - superpowers@superpowers-marketplace v6.0.3
