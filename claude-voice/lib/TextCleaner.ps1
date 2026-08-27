@@ -3,7 +3,8 @@
         [Parameter(Mandatory = $true)]
         [AllowEmptyString()]
         [string]$Text,
-        [int]$MaxSentences = 2
+        [int]$MaxSentences = 2,
+        [int]$MaxChars = 40
     )
 
     $result = $Text
@@ -42,5 +43,12 @@
     }
 
     $taken = $sentences | Select-Object -First $MaxSentences
-    return ($taken -join '')
+    $joined = $taken -join ''
+
+    # 句読点まで届く前に文字数上限に達した場合はそこで打ち切る
+    if ($joined.Length -gt $MaxChars) {
+        $joined = $joined.Substring(0, $MaxChars)
+    }
+
+    return $joined
 }

@@ -34,5 +34,18 @@ Write-Host 'hi'
         $result = ConvertTo-SpeakableText -Text "" -MaxSentences 2
         $result | Should Be ""
     }
+
+    It "句点まで届く前に文字数上限に達したら打ち切る" {
+        $text = "読点が続いて句点がなかなか来ない長い一文です、まだまだ続きます、これでもまだです、ようやくここで終わります。"
+        $result = ConvertTo-SpeakableText -Text $text -MaxSentences 1 -MaxChars 10
+        $result.Length | Should Be 10
+        $result | Should Be "読点が続いて句点がな"
+    }
+
+    It "文が文字数上限より短ければ句点まで含めてそのまま返す" {
+        $text = "短い文です。次の文です。"
+        $result = ConvertTo-SpeakableText -Text $text -MaxSentences 1 -MaxChars 40
+        $result | Should Be "短い文です。"
+    }
 }
 

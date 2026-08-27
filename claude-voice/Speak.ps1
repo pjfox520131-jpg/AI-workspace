@@ -6,6 +6,7 @@
 $ErrorActionPreference = 'Stop'
 $SpeakerId = 3  # ずんだもん(ノーマル)
 $EngineUrl = 'http://127.0.0.1:50021'
+$LogPath = Join-Path $PSScriptRoot 'error.log'
 
 try {
     $encodedText = [System.Uri]::EscapeDataString($Text)
@@ -31,6 +32,8 @@ try {
     Remove-Item -Path $tempWav -ErrorAction SilentlyContinue
 }
 catch {
+    $timestamp = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
+    Add-Content -Path $LogPath -Value "[$timestamp] [Speak] $(($_ | Out-String).Trim())" -Encoding UTF8
     exit 0
 }
 
